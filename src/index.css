@@ -1,0 +1,256 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Sacramento&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  
+  --color-navy: hsl(var(--navy));
+  --color-navy-deep: hsl(var(--navy-deep));
+  --color-green: hsl(var(--green));
+  --color-green-soft: hsl(var(--green-soft));
+  --color-coral: hsl(var(--coral));
+  --color-clay: hsl(var(--clay));
+  --color-clay-warm: hsl(var(--clay-warm));
+  
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+
+  --color-sidebar: hsl(var(--sidebar-background));
+  --color-sidebar-foreground: hsl(var(--sidebar-foreground));
+  --color-sidebar-primary: hsl(var(--sidebar-primary));
+  --color-sidebar-primary-foreground: hsl(var(--sidebar-primary-foreground));
+  --color-sidebar-accent: hsl(var(--sidebar-accent));
+  --color-sidebar-accent-foreground: hsl(var(--sidebar-accent-foreground));
+  --color-sidebar-border: hsl(var(--sidebar-border));
+  --color-sidebar-ring: hsl(var(--sidebar-ring));
+
+  --font-sans: 'Trebuchet MS', 'Lucida Grande', Tahoma, sans-serif;
+  --font-display: Roboto, system-ui, sans-serif;
+  --font-script: Sacramento, cursive;
+
+  --background-image-gradient-navy: var(--gradient-navy);
+  --background-image-gradient-impact: var(--gradient-impact);
+  --background-image-gradient-coral: var(--gradient-coral);
+
+  --shadow-soft: var(--shadow-soft);
+  --shadow-elevated: var(--shadow-elevated);
+  --shadow-coral: var(--shadow-coral);
+
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+  --animate-fade-up: fade-up 0.6s ease-out both;
+  --animate-marquee: marquee 40s linear infinite;
+
+  @keyframes accordion-down {
+    from { height: 0; }
+    to { height: var(--radix-accordion-content-height); }
+  }
+  @keyframes accordion-up {
+    from { height: var(--radix-accordion-content-height); }
+    to { height: 0; }
+  }
+  @keyframes fade-up {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+}
+
+/* Beyond Impact — Brand Design System
+   All colors are HSL. Edit tokens here to re-theme the entire site.
+*/
+
+:root {
+  /* Brand palette — per Beyond UI Style Guide (Sea / Earth / Heart) */
+  --navy: 205 100% 19%;          /* Sea  #003F61 */
+  --navy-deep: 205 100% 12%;
+  --green: 133 36% 54%;          /* Earth #5DB77A */
+  --green-soft: 133 35% 88%;
+  --coral: 9 78% 69%;            /* Heart #F08372 — accent on navy for contrast */
+  --clay: 36 27% 95%;            /* #F5F2ED */
+  --clay-warm: 36 30% 92%;
+
+  /* Semantic mapping (light/clay theme) */
+  --background: 36 27% 95%;
+  --foreground: 205 100% 14%;
+
+  --card: 0 0% 100%;
+  --card-foreground: 205 100% 14%;
+
+  --popover: 0 0% 100%;
+  --popover-foreground: 205 100% 14%;
+
+  --primary: 205 100% 14%;
+  --primary-foreground: 36 27% 97%;
+
+  --secondary: 125 36% 53%;
+  --secondary-foreground: 0 0% 100%;
+
+  --muted: 36 20% 90%;
+  --muted-foreground: 205 25% 35%;
+
+  --accent: 9 73% 64%;
+  --accent-foreground: 0 0% 100%;
+
+  --destructive: 0 72% 51%;
+  --destructive-foreground: 0 0% 100%;
+
+  --border: 205 20% 86%;
+  --input: 205 20% 86%;
+  --ring: 125 36% 53%;
+
+  --radius: 0.25rem;
+
+  /* Gradients & shadows */
+  --gradient-navy: linear-gradient(135deg, hsl(205 100% 14%) 0%, hsl(207 100% 9%) 100%);
+  --gradient-impact: linear-gradient(135deg, hsl(205 100% 14%) 0%, hsl(125 36% 33%) 100%);
+  --gradient-coral: linear-gradient(135deg, hsl(9 73% 64%) 0%, hsl(9 73% 54%) 100%);
+  --shadow-soft: 0 4px 24px -8px hsl(205 100% 14% / 0.12);
+  --shadow-elevated: 0 24px 60px -20px hsl(205 100% 14% / 0.25);
+  --shadow-coral: 0 16px 40px -16px hsl(9 73% 64% / 0.45);
+
+  --sidebar-background: 0 0% 98%;
+  --sidebar-foreground: 240 5.3% 26.1%;
+  --sidebar-primary: 240 5.9% 10%;
+  --sidebar-primary-foreground: 0 0% 98%;
+  --sidebar-accent: 240 4.8% 95.9%;
+  --sidebar-accent-foreground: 240 5.9% 10%;
+  --sidebar-border: 220 13% 91%;
+  --sidebar-ring: 217.2 91.2% 59.8%;
+}
+
+* {
+  border-color: var(--color-border);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-family: 'Trebuchet MS', 'Lucida Grande', Tahoma, sans-serif;
+}
+
+::selection {
+  background-color: color-mix(in srgb, var(--color-green) 40%, transparent);
+  color: var(--color-navy);
+}
+
+@utility container-x {
+  margin-left: auto;
+  margin-right: auto;
+  width: 100%;
+  max-width: 1320px;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+  @media (min-width: 768px) {
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
+  }
+}
+
+@utility eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  font-family: Roboto, system-ui, sans-serif;
+  &::before {
+    content: "";
+    height: 1px;
+    width: 2rem;
+    background-color: currentColor;
+    opacity: 0.6;
+  }
+}
+
+@utility display {
+  font-family: Roboto, system-ui, sans-serif;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  line-height: 1.02;
+}
+
+@utility script {
+  font-family: Sacramento, cursive;
+  font-weight: 400;
+}
+
+@utility body-serif {
+  font-family: 'Trebuchet MS', sans-serif;
+}
+
+@utility btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  background-color: var(--color-primary);
+  padding: 0.75rem 1.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-primary-foreground);
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+  &:hover {
+    background-color: color-mix(in srgb, var(--color-primary) 90%, transparent);
+    box-shadow: var(--shadow-elevated);
+  }
+}
+
+@utility btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  border-width: 1px;
+  border-color: color-mix(in srgb, currentColor 20%, transparent);
+  padding: 0.75rem 1.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+  &:hover {
+    background-color: color-mix(in srgb, currentColor 5%, transparent);
+  }
+}
+
+@utility grain {
+  position: relative;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(hsl(var(--foreground) / 0.04) 1px, transparent 1px);
+    background-size: 4px 4px;
+    pointer-events: none;
+  }
+}
